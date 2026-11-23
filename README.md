@@ -1,10 +1,14 @@
 # Agent Reliability Lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24377046.svg)](https://doi.org/10.5281/zenodo.24377046)
+
 **Pre-registered** on OSF Registries: [osf.io/fe67v](https://osf.io/fe67v/overview) (registered 2026-11-06, 11:43; public since 2026-11-18). The plan is [PREREGISTRATION.md](PREREGISTRATION.md), git tag `prereg-v1`.
 
 **Paper:** *Tool Contracts and Output Defenses Under Agent Faults: A Pre-Registered Replication and τ²-bench Extension*, preprint, [doi:10.20944/preprints202611.2064.v1](https://doi.org/10.20944/preprints202611.2064.v1).
 
 **Plug-in as a package:** `pip install tau2-faults` ([github.com/ankitgoelcmu/tau2-faults](https://github.com/ankitgoelcmu/tau2-faults)).
+
+**Author:** Ankit Goel ([ORCID 0009-0000-8939-8745](https://orcid.org/0009-0000-8939-8745), [Google Scholar](https://scholar.google.com/citations?user=yolQbdIAAAAJ)).
 
 ## τ²-bench fault plug-in: try it in one command
 
