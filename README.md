@@ -1,5 +1,7 @@
 # Agent Reliability Lab
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ankitgoelcmu/faultline-agent/blob/main/Paper1_Replay.ipynb) **[Check Table 4 and 600 replay grades in your browser](https://colab.research.google.com/github/ankitgoelcmu/faultline-agent/blob/main/Paper1_Replay.ipynb)** · Choose **Runtime → Run all**. No setup or API keys.
+
 [Paper 1 replay and Table 4 checks](reproduce/paper1-replay/README.md) · Run `python3.12 reproduce/paper1-replay/audit.py` offline.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24377046.svg)](https://doi.org/10.5281/zenodo.24377046)
