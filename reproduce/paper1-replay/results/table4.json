@@ -1,0 +1,70 @@
+{
+  "claude-sonnet-5-5": {
+    "gains": 28,
+    "losses": 0,
+    "pairs": 150,
+    "missing_rows": 0,
+    "difference_pp": 18.667,
+    "retry": {
+      "passed": 118,
+      "n": 150,
+      "missing": []
+    },
+    "safe_retry": {
+      "passed": 146,
+      "n": 150,
+      "missing": []
+    }
+  },
+  "claude-haiku-5-5": {
+    "gains": 29,
+    "losses": 0,
+    "pairs": 150,
+    "missing_rows": 0,
+    "difference_pp": 19.333,
+    "retry": {
+      "passed": 117,
+      "n": 150,
+      "missing": []
+    },
+    "safe_retry": {
+      "passed": 146,
+      "n": 150,
+      "missing": []
+    }
+  },
+  "gemma4:26b": {
+    "gains": 28,
+    "losses": 2,
+    "pairs": 150,
+    "missing_rows": 0,
+    "difference_pp": 17.333,
+    "retry": {
+      "passed": 117,
+      "n": 150,
+      "missing": []
+    },
+    "safe_retry": {
+      "passed": 143,
+      "n": 150,
+      "missing": []
+    }
+  },
+  "qwen3-coder-next:latest": {
+    "gains": 14,
+    "losses": 0,
+    "pairs": 150,
+    "missing_rows": 0,
+    "difference_pp": 9.333,
+    "retry": {
+      "passed": 81,
+      "n": 150,
+      "missing": []
+    },
+    "safe_retry": {
+      "passed": 95,
+      "n": 150,
+      "missing": []
+    }
+  }
+}

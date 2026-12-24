@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite this software separately from the related preprint."
+title: "Paper 1 replay and archived outcome checks"
+authors:
+  - family-names: Goel
+    given-names: Ankit
+version: "1.0.0"
+type: software
+license: MIT
+repository-code: "https://github.com/ankitgoelcmu/faultline-agent"
+references:
+  - type: preprint
+    title: "Tool Contracts and Output Defenses Under Agent Faults: A Pre-Registered Replication and τ²-bench Extension"
+    authors:
+      - family-names: Goel
+        given-names: Ankit
+    doi: "10.20944/preprints202611.2064.v1"
+    url: "https://doi.org/10.20944/preprints202611.2064.v1"
+doi: "10.5281/zenodo.25615381"

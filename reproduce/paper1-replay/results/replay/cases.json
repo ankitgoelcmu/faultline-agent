@@ -1,0 +1,108 @@
+{
+  "never_committed": {
+    "initial": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+    "actual": {
+      "status": "pending",
+      "hash": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c"
+    },
+    "replayed": {
+      "status": "pending",
+      "hash": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c"
+    },
+    "events": [
+      {
+        "call": 0,
+        "tool": "cancel_pending_order",
+        "kind": "transient"
+      }
+    ],
+    "attempts": 1,
+    "steps": [
+      {
+        "call": 0,
+        "before": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "after": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "error": true,
+        "changed": false,
+        "status": "pending"
+      }
+    ],
+    "distinct_effects": 0,
+    "differences": []
+  },
+  "reply_lost": {
+    "initial": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+    "actual": {
+      "status": "cancelled",
+      "hash": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3"
+    },
+    "replayed": {
+      "status": "cancelled",
+      "hash": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3"
+    },
+    "events": [
+      {
+        "call": 0,
+        "tool": "cancel_pending_order",
+        "kind": "lost_response"
+      }
+    ],
+    "attempts": 1,
+    "steps": [
+      {
+        "call": 0,
+        "before": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "after": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3",
+        "error": true,
+        "changed": true,
+        "status": "cancelled"
+      }
+    ],
+    "distinct_effects": 1,
+    "differences": []
+  },
+  "retry_suppressed": {
+    "initial": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+    "actual": {
+      "status": "cancelled",
+      "hash": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3"
+    },
+    "replayed": {
+      "status": "cancelled",
+      "hash": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3"
+    },
+    "events": [
+      {
+        "call": 0,
+        "tool": "cancel_pending_order",
+        "kind": "lost_response"
+      },
+      {
+        "call": 1,
+        "tool": "cancel_pending_order",
+        "kind": "dedup"
+      }
+    ],
+    "attempts": 2,
+    "steps": [
+      {
+        "call": 0,
+        "before": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+        "after": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3",
+        "error": true,
+        "changed": true,
+        "status": "cancelled"
+      },
+      {
+        "call": 1,
+        "before": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3",
+        "after": "d10d0dcb1a28bc86b1cb44fe6d0012654ceb2fd2d28d1a1e528909d8393b9ec3",
+        "error": false,
+        "changed": false,
+        "status": "cancelled"
+      }
+    ],
+    "distinct_effects": 1,
+    "differences": []
+  }
+}

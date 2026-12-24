@@ -1,5 +1,7 @@
 # Reproducing every number in the paper
 
+[Paper 1 replay and Table 4 checks](reproduce/paper1-replay/README.md) · Run `python3.12 reproduce/paper1-replay/audit.py` offline.
+
 Every number in `paper/main.tex` comes from a script run on the saved results in `results/`. Running a script needs **no API calls and costs nothing**: the analyses read the stored episodes and traces, and the silent-failure judge reads its cached verdicts. To check the paper, run each command below and compare its output with the place in the paper listed next to it.
 
 Environments: `.venv` (Python 3.9, lab and analysis), `.venv-sec` (Python 3.12, security), `.venv-tau2` (Python 3.12, τ²-bench plug-in).

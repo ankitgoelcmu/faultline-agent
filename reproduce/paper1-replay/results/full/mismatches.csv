@@ -1,0 +1,6 @@
+domain,task,condition,process,seed,live_db,D_db,live_total,D_total
+airline,7,idempotent,uniform,1,1,0,1,0
+airline,7,idempotent,uniform,3,1,0,1,0
+airline,7,idempotent,bursty,1,0,0,0,0
+airline,23,idempotent,uniform,1,1,0,1,0
+airline,23,idempotent,bursty,2,1,0,1,0

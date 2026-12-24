@@ -1,0 +1,4 @@
+ok test_replay_matches_live_under_every_fault
+ok test_no_faults_gives_full_reward_on_reference_actions
+ok test_lost_response_duplicates_only_without_idempotency
+ok test_same_dice_for_both_conditions

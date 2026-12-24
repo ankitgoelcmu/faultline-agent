@@ -1,5 +1,7 @@
 # Agent Reliability Lab
 
+[Paper 1 replay and Table 4 checks](reproduce/paper1-replay/README.md) · Run `python3.12 reproduce/paper1-replay/audit.py` offline.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24377046.svg)](https://doi.org/10.5281/zenodo.24377046)
 
 **Pre-registered** on OSF Registries: [osf.io/fe67v](https://osf.io/fe67v/overview) (registered 2026-11-06, 11:43; public since 2026-11-18). The plan is [PREREGISTRATION.md](PREREGISTRATION.md), git tag `prereg-v1`.

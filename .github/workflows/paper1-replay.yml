@@ -1,0 +1,74 @@
+name: Paper 1 replay
+on:
+  push:
+    branches: [paper1-replay-candidate, main]
+    paths:
+      - 'reproduce/paper1-replay/**'
+      - '.github/workflows/paper1-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PKG: reproduce/paper1-replay
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  verify:
+    name: verify-${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [offline, negative, package, replay, smoke, full]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install uv
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/python" -m pip install uv==0.11.16
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - name: Verify from isolated directory
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/$PKG"
+          cd "$RUNNER_TEMP"
+          mkdir work report
+          cd work
+          uv python install 3.12.13
+          py=$(uv python find 3.12.13)
+          case "$MODE" in
+            offline)
+              "$py" -O "$root/audit.py"
+              "$py" "$root/table4.py" | cmp - "$root/results/table4.json"
+              ;;
+            negative)
+              "$py" -O "$root/tests.py" | tee ../report/controls.txt
+              ;;
+            package)
+              "$py" "$root/package.py" a
+              "$py" "$root/package.py" b
+              cmp a/*.zip b/*.zip
+              (cd a && sha256sum -c *.sha256)
+              cp a/*.sha256 ../report/
+              unzip -q a/*.zip
+              "$py" Paper1-Replay-v1.0.0/audit.py
+              ;;
+            replay|smoke|full)
+              bash "$root/run.sh" "$MODE"
+              "$py" -O "$root/audit.py" --fresh "$MODE" "$PWD/$MODE"
+              cp "$MODE"/*.json ../report/
+              if [ "$MODE" != replay ]; then cp "$MODE/mismatches.csv" ../report/; fi
+              ;;
+            *) exit 2 ;;
+          esac
+          echo "$GITHUB_SHA $MODE passed" > ../report/status.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: paper1-${{ matrix.mode }}
+          path: ${{ runner.temp }}/report/
+          retention-days: 7
+          if-no-files-found: error

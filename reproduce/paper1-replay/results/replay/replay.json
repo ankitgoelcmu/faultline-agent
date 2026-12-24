@@ -1,0 +1,46 @@
+{
+  "quickstart": {
+    "baseline": {
+      "solved": 28,
+      "tasks": 30,
+      "lost": 31,
+      "dedup": 0,
+      "matched": 30
+    },
+    "idempotent": {
+      "solved": 30,
+      "tasks": 30,
+      "lost": 31,
+      "dedup": 11,
+      "matched": 30
+    }
+  },
+  "tests": [
+    "ok test_replay_matches_live_under_every_fault",
+    "ok test_no_faults_gives_full_reward_on_reference_actions",
+    "ok test_lost_response_duplicates_only_without_idempotency",
+    "ok test_same_dice_for_both_conditions"
+  ],
+  "rejected": [
+    {
+      "expected": "unexpected state",
+      "exception": "ValueError",
+      "message": "unexpected state reply_lost"
+    },
+    {
+      "expected": "case",
+      "exception": "ValueError",
+      "message": "case coverage"
+    },
+    {
+      "expected": "fault",
+      "exception": "ValueError",
+      "message": "fault coverage never_committed"
+    },
+    {
+      "expected": "replay",
+      "exception": "ValueError",
+      "message": "replay mismatch reply_lost"
+    }
+  ]
+}

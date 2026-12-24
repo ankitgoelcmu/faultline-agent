@@ -1,0 +1,6 @@
+tau2-bench airline, 30 tasks, scripted agent, 50% faults, every write fault a lost response
+
+baseline    tasks correct 28/30   lost responses  31   deduplicated writes   0   replay matched live 30/30
+idempotent  tasks correct 30/30   lost responses  31   deduplicated writes  11   replay matched live 30/30
+
+Same fault draws in both conditions; only deduplication differs.
