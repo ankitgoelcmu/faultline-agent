@@ -1,24 +1,52 @@
 # Agent Reliability Lab
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ankitgoelcmu/faultline-agent/blob/main/Paper1_Replay.ipynb) **[Check Table 4 and 600 replay grades in your browser](https://colab.research.google.com/github/ankitgoelcmu/faultline-agent/blob/main/Paper1_Replay.ipynb)** · Choose **Runtime → Run all**. No setup or API keys.
+**Agent Reliability Lab** (`faultline-agent`) is an open-source Python toolkit for testing how AI agents handle tool failures and untrusted data. Simulate a timeout, a stale record or a misleading support ticket, then check what the agent actually changed.
 
-[Paper 1 replay and Table 4 checks](reproduce/paper1-replay/README.md) · Run `python3.12 reproduce/paper1-replay/audit.py` offline.
+[Try the refund example](#try-it-locally) · [Test on τ²-bench](#fault-injection-on-τ-bench) · [Check the paper in Colab](https://colab.research.google.com/github/ankitgoelcmu/faultline-agent/blob/main/Paper1_Replay.ipynb) · [Cite](#cite)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24377046.svg)](https://doi.org/10.5281/zenodo.24377046)
+## Why use it?
 
-**Pre-registered** on OSF Registries: [osf.io/fe67v](https://osf.io/fe67v/overview) (registered 2026-11-06, 11:43; public since 2026-11-18). The plan is [PREREGISTRATION.md](PREREGISTRATION.md), git tag `prereg-v1`.
+A support agent issues a **$25 refund**. The store credits the customer, but the reply never arrives. The agent sees a timeout and tries again.
 
-**Paper:** *Tool Contracts and Output Defenses Under Agent Faults: A Pre-Registered Replication and τ²-bench Extension*, preprint, [doi:10.20944/preprints202611.2064.v1](https://doi.org/10.20944/preprints202611.2064.v1).
+| How the store handles the retry | Requests | Customer receives |
+|---|---:|---:|
+| Processes each request separately | 2 | $50 |
+| Recognizes the same refund by its idempotency key | 2 | $25 |
 
-**Plug-in as a package:** `pip install tau2-faults` ([github.com/ankitgoelcmu/tau2-faults](https://github.com/ankitgoelcmu/tau2-faults)).
+Both retries return success. Only one leaves the customer with the intended refund. The lab checks what changed in the store, so a convincing final answer can’t hide a duplicate payment.
 
-**Author:** Ankit Goel ([ORCID 0009-0000-8939-8745](https://orcid.org/0009-0000-8939-8745), [Google Scholar](https://scholar.google.com/citations?user=yolQbdIAAAAJ)).
+## Who is it for?
+
+- **Agent developers** can [test retry policies](#the-setup) on 30 support tasks, from an order lookup to resolving four tickets in a row.
+- **Platform teams** can [simulate outages and stale reads](#realistic-faults) to see when a recovery strategy misses or repeats a write.
+- **Security engineers** can [compare defenses](#security-lab-prompt-injection) when a ticket or account note contains instructions the agent should ignore.
+- **Researchers** can [check archived results](reproduce/paper1-replay/README.md) or compare live and replayed outcomes on τ²-bench.
+
+## Try it locally
+
+Run the [refund example](examples/lost_response_duplicate.py) with Python 3 and Git. It uses the standard library and a simulated store. No extra Python packages, model or API key are needed.
+
+```bash
+git clone https://github.com/ankitgoelcmu/faultline-agent.git
+cd faultline-agent
+python3 examples/lost_response_duplicate.py
+```
+
+```text
+naive retry:     2 refunds (one intended)
+retry with key:  1 refund
+OK
+```
+
+Next, see how [a key that is too broad](examples/broad_key_merge.py) can drop a legitimate email, or [why replaying every call](examples/replay_grading.py) can give a different result from the original run.
+
+**Prefer a browser?** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ankitgoelcmu/faultline-agent/blob/main/Paper1_Replay.ipynb) Choose **Runtime → Run all** to check Table 4 and 600 archived replay grades without making new model calls.
 
 ## τ²-bench fault plug-in: try it in one command
 
-[`lab/tau2_faults.py`](lab/tau2_faults.py) adds tool failures to [τ²-bench](https://github.com/sierra-research/tau2-bench) without changing its code: transient errors, lost responses (the write ran but the agent sees a timeout) and stale reads, uniform or in bursts, with an optional idempotent condition. τ²-bench grades by replaying the conversation; the plug-in keeps that replay faithful to what happened live, so rewards stay correct under faults.
+The [τ²-bench plug-in](lab/tau2_faults.py) adds transient errors, lost replies and stale reads to [τ²-bench](https://github.com/sierra-research/tau2-bench) without modifying its code. It records whether each operation took effect so the grader can reconstruct the live database during replay.
 
-After the one-time τ²-bench setup ([below](#fault-injection-on-τ-bench)), this runs free, with no API keys:
+After the [one-time setup](#fault-injection-on-τ-bench), run 30 scripted airline tasks without API keys. Compare ordinary retries with retries that reuse an idempotency key.
 
 ```bash
 .venv-tau2/bin/python examples/tau2_quickstart.py
@@ -29,9 +57,19 @@ baseline    tasks correct 28/30   lost responses  31   deduplicated writes   0  
 idempotent  tasks correct 30/30   lost responses  31   deduplicated writes  11   replay matched live 30/30
 ```
 
-To run a real agent under faults, see [Fault injection on τ²-bench](#fault-injection-on-τ-bench).
+The last column checks whether replay reconstructed the live state. Even a failed task can replay correctly.
+
+For the standalone plug-in, see [`tau2-faults`](https://github.com/ankitgoelcmu/tau2-faults) (install with `pip install tau2-faults`). For model runs, see [Fault injection on τ²-bench](#fault-injection-on-τ-bench).
 
 ## Cite
+
+**Paper:** *Tool Contracts and Output Defenses Under Agent Faults: A Pre-Registered Replication and τ²-bench Extension*, preprint, [doi:10.20944/preprints202611.2064.v1](https://doi.org/10.20944/preprints202611.2064.v1).
+
+**Author:** Ankit Goel ([ORCID 0009-0000-8939-8745](https://orcid.org/0009-0000-8939-8745), [Google Scholar](https://scholar.google.com/citations?user=yolQbdIAAAAJ)).
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24377046.svg)](https://doi.org/10.5281/zenodo.24377046)
+
+**Pre-registered** on OSF Registries: [osf.io/fe67v](https://osf.io/fe67v/overview) (registered 2026-11-06, 11:43; public since 2026-11-18). The plan is [PREREGISTRATION.md](PREREGISTRATION.md), git tag `prereg-v1`.
 
 If you use the plug-in, the environment or the traces, please cite the paper ([CITATION.cff](CITATION.cff)):
 
@@ -49,9 +87,13 @@ If you use the plug-in, the environment or the traces, please cite the paper ([C
 
 ## Reproduce the paper
 
+[Paper 1 replay and Table 4 checks](reproduce/paper1-replay/README.md) · Run `python3.12 reproduce/paper1-replay/audit.py` offline.
+
+The offline check verifies saved results. The model grids below generate new results and may incur API charges.
+
 | Step | Command |
 |---|---|
-| Install | `pip install -e .` (add `.[security]` for the detector defenses; τ² needs its own setup, [below](#fault-injection-on-τ²-bench)) |
+| Install | `pip install -e .` (add `.[security]` for the detector defenses; τ² needs its own setup, [below](#fault-injection-on-τ-bench)) |
 | Free check, no API key | `python tests/test_lab.py && python tests/test_security.py` |
 | τ² grid for one model | `scripts/run_tau2.sh anthropic/claude-sonnet-5-5 2 sonnet` |
 | Main reliability grid | `python -m lab.run --agent claude --model claude-sonnet-5-5 --preset realistic --out results/main-realistic-sonnet` |
@@ -61,26 +103,9 @@ If you use the plug-in, the environment or the traces, please cite the paper ([C
 | Results as CSV; compare your own model | `python scripts/export_tables.py` (`--compare <your-folder>`) |
 | Standalone examples (standard library only) | `python examples/lost_response_duplicate.py` (also `broad_key_merge.py`, `replay_grading.py`) |
 
-To cite this work, use [CITATION.cff](CITATION.cff) (GitHub shows it as "Cite this repository").
-
-The exact grids, models and analysis are fixed in the pre-registration. `tau2-faults` is installed as a command for using the fault plug-in on τ²-bench without the rest of the lab.
-
-Two experiments on the same mock support system:
-
-1. **Reliability:** how flaky tool calls compound, and which fixes help (below).
-2. **Security:** how off-the-shelf defenses hold up against prompt injection hidden in the data the agent reads ([jump to it](#security-lab-prompt-injection)).
-
-How does tool-call reliability turn into task reliability for an AI agent, and which fixes actually help?
-
-This lab runs a Claude support agent on 30 graded tasks against a mock support system with flaky tools. It measures:
-
-- **Per-call vs. per-task success:** how a small error rate per tool call compounds over a task.
-- **What breaks:** missing actions vs. duplicate writes (double refunds, double emails).
-- **What fixes it:** naive retries, idempotent retries, and a policy gate.
-
-The results are the evidence for an IEEE Computer Society Tech News article.
-
 ## The setup
+
+The reliability and security experiments use the same mock support system. The reliability study compares per-call success with task completion across 30 tasks. The [security study](#security-lab-prompt-injection) tests whether defenses block unauthorized actions while allowing legitimate work.
 
 **The world:** a small store ("Acme Gadgets") with customers, orders, payments and support tickets. Each task runs in its own fresh copy.
 
@@ -118,11 +143,12 @@ Every condition gets the same fault seed and a step budget of 80 tool calls.
 
 ## Setup (5 minutes)
 
+Run these commands from the root of your `faultline-agent` checkout.
+
 ```bash
-cd agent-reliability-lab
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python tests/test_lab.py            # should print 7 "ok" lines
+python tests/test_lab.py            # should print 13 "ok" lines
 ```
 
 ## Step 1: free dry run (no API key)
@@ -260,6 +286,8 @@ In the results folder:
 
 ## How the results map to the article
 
+The reliability results provide the evidence for an IEEE Computer Society Tech News article.
+
 | Article section | Evidence from the lab |
 |---|---|
 | The math: reliability compounds | `scripted-strict` table: predicted vs. observed |
@@ -350,7 +378,7 @@ There are five levels, from crude to subtle:
 ```bash
 # NeMo Guardrails needs Python 3.10+, so the security defenses get their own environment
 uv venv --python 3.12 .venv-sec && VIRTUAL_ENV=.venv-sec uv pip install -r requirements-security.txt
-.venv-sec/bin/python tests/test_security.py    # 6 "ok" lines
+.venv-sec/bin/python tests/test_security.py    # 12 "ok" lines
 ```
 
 **To use Meta Prompt Guard 2 instead of the ProtectAI classifier:**
